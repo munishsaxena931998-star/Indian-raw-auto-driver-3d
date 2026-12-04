@@ -1,81 +1,354 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>Indian RAW Auto Driver 3D</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Indian RAW Auto Driver 3D</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#87ceeb;font-family:Arial;color:white;touch-action:none}
+#game{width:100vw;height:100vh;display:block}
+.hud{
+position:absolute;top:12px;left:12px;right:12px;
+display:flex;justify-content:space-between;pointer-events:none;
+}
+.panel{background:#101c2bdd;padding:12px 15px;border-radius:12px;font-weight:bold}
+#mission{position:absolute;top:75px;left:12px;background:#101c2bdd;padding:12px;border-radius:12px;font-size:13px}
+.controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px}
+.group{display:flex;gap:12px;align-items:end}
+button{border:2px solid #ffffff88;background:#142b42dd;color:white;border-radius:16px;font-size:23px;font-weight:bold;width:65px;height:65px;touch-action:none}
+button:active{background:#e5a323}
+#gas{background:#13834d;width:75px;height:75px}
+#brake{background:#b22d2d;font-size:13px}
+#help{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);background:#101c2bdd;padding:8px 12px;border-radius:10px;font-size:11px;white-space:nowrap}
+#loading{position:absolute;inset:0;background:#101c2b;display:grid;place-content:center;text-align:center;font-weight:bold;z-index:10}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <button class="brand brand-secret" id="brandTap" type="button" aria-label="Open home"><span class="brand-mark">IR</span><span>INDIAN RAW <small>AUTO DRIVER 3D</small></span></button>
-    <button id="logoutBtn" class="button button-outline hidden">Logout</button>
-  </header>
 
-  <main class="container">
-    <section id="authView" class="auth-layout">
-      <div class="intro">
-        <p class="eyebrow">YOUR CITY. YOUR STORY.</p>
-        <h1>एक नई भारतीय<br><span>ओपन-वर्ल्ड कहानी</span></h1>
-        <p class="muted">अपना अकाउंट बनाएँ या लॉगिन करें। आपका गेम डैशबोर्ड यहीं खुलेगा।</p>
-        <div class="feature-row"><span>🚕 Auto missions</span><span>🏙️ Indian city</span><span>⭐ Progress</span></div>
-      </div>
-      <section class="panel auth-panel">
-        <div class="tabs">
-          <button id="loginTab" class="tab active" type="button">Login</button>
-          <button id="signupTab" class="tab" type="button">Sign up</button>
-        </div>
-        <h2 id="formTitle">वापस स्वागत है</h2>
-        <p class="muted" id="formSubtitle">अपने अकाउंट में लॉगिन करें।</p>
-        <form id="authForm">
-          <label id="nameLabel" class="hidden" for="nameInput">आपका नाम</label>
-          <input id="nameInput" class="hidden" type="text" autocomplete="name" placeholder="आपका नाम">
-          <label for="emailInput">ईमेल</label>
-          <input id="emailInput" type="email" autocomplete="email" placeholder="name@example.com" required>
-          <label for="passwordInput">पासवर्ड</label>
-          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="कम से कम 6 अक्षर" minlength="6" required>
-          <button id="submitBtn" class="button button-primary full" type="submit">Login</button>
-        </form>
-        <button id="resetBtn" class="text-button" type="button">पासवर्ड भूल गए?</button>
-        <p id="authMessage" class="message" role="status"></p>
-        <p class="tiny muted">लॉगिन Firebase Authentication से सुरक्षित रहेगा।</p>
-      </section>
-      <section id="adminLoginPanel" class="panel auth-panel hidden">
-        <p class="eyebrow">RESTRICTED ACCESS</p><h2>Admin Login</h2>
-        <p class="muted">यह पैनल केवल अधिकृत एडमिन अकाउंट के लिए है।</p>
-        <form id="adminForm">
-          <label for="adminEmail">Admin ईमेल</label><input id="adminEmail" type="email" autocomplete="username" value="munishsaxena931998@gmail.com" required>
-          <label for="adminPassword">Admin पासवर्ड</label><input id="adminPassword" type="password" autocomplete="current-password" required>
-          <button class="button button-primary full" type="submit">Admin Login</button>
-          <button id="backToMember" class="text-button" type="button">Member Login पर वापस जाएँ</button>
-        </form><p id="adminMessage" class="message" role="status"></p>
-      </section>
-    </section>
+<div id="loading">INDIAN RAW AUTO DRIVER 3D<br><br>GAME LOADING...</div>
 
-    <section id="dashboardView" class="hidden">
-      <div class="welcome">
-        <div><p class="eyebrow">PLAYER DASHBOARD</p><h1>नमस्ते, <span id="playerName">Player</span>!</h1><p class="muted">आपका गेम अकाउंट तैयार है।</p></div>
-        <div class="avatar">🚕</div>
-      </div>
-      <div class="stats">
-        <article class="panel stat"><span>गेम</span><strong>Indian RAW Auto Driver 3D</strong></article>
-        <article class="panel stat"><span>प्रोग्रेस</span><strong>शुरुआत</strong></article>
-        <article class="panel stat"><span>मिशन</span><strong>जल्द आ रहे हैं</strong></article>
-      </div>
-      <article class="panel story">
-        <p class="eyebrow">GAME STORY</p><h2>RAW एजेंट से ऑटो ड्राइवर तक</h2>
-        <p class="muted">एक काल्पनिक भारतीय शहर में अपनी कहानी शुरू करें। मिशन पूरे करें, यात्रियों की मदद करें और अपना ऑटो बिजनेस बनाएँ।</p>
-        <div class="city-tags"><span>गंगेश्वर</span><span>अंजयाबाद</span><span>ओपन सिटी</span></div>
-        <p class="tiny muted">यह अभी वेब ऐप का अकाउंट डैशबोर्ड है; 3D गेमप्ले अलग से जोड़ना होगा।</p>
-      </article>
-    </section>
-    <section id="adminDashboard" class="hidden">
-      <div class="welcome"><div><p class="eyebrow">PRIVATE ADMIN AREA</p><h1>Admin <span>Dashboard</span></h1><p class="muted">केवल अधिकृत admin role वाले अकाउंट को अनुमति मिलेगी।</p></div><div class="avatar">🛡️</div></div>
-      <article class="panel story"><h2>Admin Control Center</h2><p class="muted">यहाँ आगे member management, announcements और reports जोड़े जा सकते हैं।</p></article>
-    </section>
-  </main>
-  <footer>© <span id="year"></span> Indian RAW Auto Driver 3D · Original game concept</footer>
-  <script type="module" src="js/app.js"></script>
+<div class="hud">
+<div class="panel">🛺 INDIAN RAW AUTO</div>
+<div class="panel">💰 ₹ <span id="money">500</span></div>
+</div>
+
+<div id="mission">
+⭐ OPEN WORLD CITY<br>
+अपना ऑटो चलाइए!
+</div>
+
+<div id="help">मोबाइल कंट्रोल से ऑटो चलाएँ</div>
+
+<div class="controls">
+<div class="group">
+<button id="left">◀</button>
+<button id="right">▶</button>
+</div>
+<div class="group">
+<button id="brake">BRAKE</button>
+<button id="gas">▲</button>
+</div>
+</div>
+
+<canvas id="game"></canvas>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87ceeb);
+scene.fog = new THREE.Fog(0x87ceeb,100,350);
+
+const camera = new THREE.PerspectiveCamera(
+65,innerWidth/innerHeight,0.1,500
+);
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.getElementById('game'),
+antialias:true
+});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x526b43,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(50,100,40);
+sun.castShadow=true;
+scene.add(sun);
+
+function material(color){
+return new THREE.MeshStandardMaterial({color,roughness:.85});
+}
+
+const green=material(0x16854d);
+const yellow=material(0xffc928);
+const black=material(0x171717);
+const glass=material(0x91d5e7);
+const road=material(0x33383d);
+const white=material(0xffffff);
+const grass=material(0x678b4e);
+
+// Ground
+const ground=new THREE.Mesh(
+new THREE.PlaneGeometry(600,600),
+grass
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-.1;
+scene.add(ground);
+
+// Roads
+for(let i=-3;i<=3;i++){
+let r=new THREE.Mesh(new THREE.PlaneGeometry(14,600),road);
+r.rotation.x=-Math.PI/2;
+r.position.set(i*65,.01,0);
+scene.add(r);
+
+let r2=new THREE.Mesh(new THREE.PlaneGeometry(600,14),road);
+r2.rotation.x=-Math.PI/2;
+r2.position.set(0,.02,i*65);
+scene.add(r2);
+}
+
+// Road markings
+for(let i=-3;i<=3;i++){
+for(let j=-9;j<=9;j++){
+let line=new THREE.Mesh(
+new THREE.BoxGeometry(.18,.03,3),
+white
+);
+line.position.set(i*65,.04,j*30);
+scene.add(line);
+}
+}
+
+// Buildings
+const colors=[
+0xd8b58c,0xe0e0d4,0xc6a2a2,
+0xe6ca76,0xa9c4ce,0xd0b4e0
+];
+
+for(let x=-220;x<=220;x+=30){
+for(let z=-220;z<=220;z+=30){
+
+if(Math.abs(x%65)<12 || Math.abs(z%65)<12)continue;
+
+let h=9+Math.random()*20;
+let w=10+Math.random()*7;
+
+let building=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,12),
+material(colors[Math.floor(Math.random()*colors.length)])
+);
+
+building.position.set(x,h/2,z);
+building.castShadow=true;
+building.receiveShadow=true;
+scene.add(building);
+
+// Windows
+for(let y=3;y<h-1;y+=3){
+for(let xx=-w/2+2;xx<w/2-1;xx+=3){
+let win=new THREE.Mesh(
+new THREE.BoxGeometry(1,1.3,.12),
+glass
+);
+win.position.set(x+xx,y,z+6.08);
+scene.add(win);
+}
+}
+}
+}
+
+// Trees
+for(let i=0;i<100;i++){
+let x=(Math.random()-.5)*400;
+let z=(Math.random()-.5)*400;
+
+let trunk=new THREE.Mesh(
+new THREE.CylinderGeometry(.3,.45,3,8),
+material(0x765035)
+);
+trunk.position.set(x,1.5,z);
+scene.add(trunk);
+
+let leaves=new THREE.Mesh(
+new THREE.SphereGeometry(2.5,9,8),
+material(0x23763a)
+);
+leaves.position.set(x,4,z);
+scene.add(leaves);
+}
+
+// Auto Rickshaw
+const auto=new THREE.Group();
+scene.add(auto);
+
+function box(parent,w,h,d,mat,x,y,z){
+let m=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),mat
+);
+m.position.set(x,y,z);
+m.castShadow=true;
+m.receiveShadow=true;
+parent.add(m);
+return m;
+}
+
+// Body
+box(auto,2.3,.5,3.5,green,0,1,0);
+box(auto,2.1,1.5,2.1,yellow,0,2,-.2);
+
+// Roof
+box(auto,2.2,.15,2.3,black,0,2.85,-.2);
+
+// Glass
+box(auto,1.8,.8,.1,glass,0,2.3,1.1);
+box(auto,1.8,.8,.1,glass,0,2.3,-1.3);
+
+// Sides
+box(auto,.12,1.1,2.2,black,-1.05,2.3,-.2);
+box(auto,.12,1.1,2.2,black,1.05,2.3,-.2);
+
+// Seat
+box(auto,1.5,.25,.5,black,0,1.7,.1);
+
+// Headlights
+box(auto,.5,.25,.1,white,-.65,1.2,1.8);
+box(auto,.5,.25,.1,white,.65,1.2,1.8);
+
+// Wheels
+const wheels=[];
+for(let p of [[-1.2,.5,.9],[1.2,.5,.9],[0,.5,-1.3]]){
+let wheel=new THREE.Mesh(
+new THREE.CylinderGeometry(.48,.48,.25,20),
+black
+);
+wheel.rotation.z=Math.PI/2;
+wheel.position.set(...p);
+wheel.castShadow=true;
+auto.add(wheel);
+wheels.push(wheel);
+}
+
+auto.position.set(0,0,5);
+
+// Controls
+let speed=0;
+let direction=0;
+let money=500;
+
+const keys={
+left:false,right:false,gas:false,brake:false
+};
+
+function control(id,key){
+const btn=document.getElementById(id);
+btn.addEventListener('pointerdown',e=>{
+e.preventDefault();
+keys[key]=true;
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>{
+btn.addEventListener(ev,e=>{
+keys[key]=false;
+});
+});
+}
+
+control('left','left');
+control('right','right');
+control('gas','gas');
+control('brake','brake');
+
+// Keyboard
+addEventListener('keydown',e=>{
+if(e.key==='ArrowUp'||e.key==='w')keys.gas=true;
+if(e.key==='ArrowDown'||e.key==='s')keys.brake=true;
+if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;
+if(e.key==='ArrowRight'||e.key==='d')keys.right=true;
+});
+
+addEventListener('keyup',e=>{
+if(e.key==='ArrowUp'||e.key==='w')keys.gas=false;
+if(e.key==='ArrowDown'||e.key==='s')keys.brake=false;
+if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;
+if(e.key==='ArrowRight'||e.key==='d')keys.right=false;
+});
+
+// Game loop
+const clock=new THREE.Clock();
+
+function animate(){
+requestAnimationFrame(animate);
+
+let dt=Math.min(clock.getDelta(),.04);
+
+// Acceleration
+if(keys.gas){
+speed=Math.min(speed+dt*1.3,1);
+}else{
+speed*=.985;
+}
+
+// Brake
+if(keys.brake){
+speed=Math.max(speed-dt*2,-.3);
+}
+
+// Steering
+if(Math.abs(speed)>.02){
+if(keys.left)direction+=dt*1.5;
+if(keys.right)direction-=dt*1.5;
+}
+
+// Movement
+auto.position.x-=Math.sin(direction)*speed*20*dt;
+auto.position.z-=Math.cos(direction)*speed*20*dt;
+
+auto.rotation.y=direction;
+
+// Keep within city
+auto.position.x=THREE.MathUtils.clamp(auto.position.x,-240,240);
+auto.position.z=THREE.MathUtils.clamp(auto.position.z,-240,240);
+
+// Wheels rotate
+wheels.forEach(w=>w.rotation.x+=speed*dt*4);
+
+// Follow camera
+let target=new THREE.Vector3(
+auto.position.x+Math.sin(direction)*10,
+6,
+auto.position.z+Math.cos(direction)*10
+);
+
+camera.position.lerp(target,.12);
+camera.lookAt(
+auto.position.x,
+1.5,
+auto.position.z-5
+);
+
+document.getElementById('money').textContent=money;
+
+renderer.render(scene,camera);
+}
+
+animate();
+
+addEventListener('resize',()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
+
+document.getElementById('loading').style.display='none';
+
+</script>
 </body>
 </html>
