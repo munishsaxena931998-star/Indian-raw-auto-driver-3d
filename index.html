@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Indian RAW Auto Driver 3D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand brand-secret" id="brandTap" type="button" aria-label="Open home"><span class="brand-mark">IR</span><span>INDIAN RAW <small>AUTO DRIVER 3D</small></span></button>
+    <button id="logoutBtn" class="button button-outline hidden">Logout</button>
+  </header>
+
+  <main class="container">
+    <section id="authView" class="auth-layout">
+      <div class="intro">
+        <p class="eyebrow">YOUR CITY. YOUR STORY.</p>
+        <h1>एक नई भारतीय<br><span>ओपन-वर्ल्ड कहानी</span></h1>
+        <p class="muted">अपना अकाउंट बनाएँ या लॉगिन करें। आपका गेम डैशबोर्ड यहीं खुलेगा।</p>
+        <div class="feature-row"><span>🚕 Auto missions</span><span>🏙️ Indian city</span><span>⭐ Progress</span></div>
+      </div>
+      <section class="panel auth-panel">
+        <div class="tabs">
+          <button id="loginTab" class="tab active" type="button">Login</button>
+          <button id="signupTab" class="tab" type="button">Sign up</button>
+        </div>
+        <h2 id="formTitle">वापस स्वागत है</h2>
+        <p class="muted" id="formSubtitle">अपने अकाउंट में लॉगिन करें।</p>
+        <form id="authForm">
+          <label id="nameLabel" class="hidden" for="nameInput">आपका नाम</label>
+          <input id="nameInput" class="hidden" type="text" autocomplete="name" placeholder="आपका नाम">
+          <label for="emailInput">ईमेल</label>
+          <input id="emailInput" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="passwordInput">पासवर्ड</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="कम से कम 6 अक्षर" minlength="6" required>
+          <button id="submitBtn" class="button button-primary full" type="submit">Login</button>
+        </form>
+        <button id="resetBtn" class="text-button" type="button">पासवर्ड भूल गए?</button>
+        <p id="authMessage" class="message" role="status"></p>
+        <p class="tiny muted">लॉगिन Firebase Authentication से सुरक्षित रहेगा।</p>
+      </section>
+      <section id="adminLoginPanel" class="panel auth-panel hidden">
+        <p class="eyebrow">RESTRICTED ACCESS</p><h2>Admin Login</h2>
+        <p class="muted">यह पैनल केवल अधिकृत एडमिन अकाउंट के लिए है।</p>
+        <form id="adminForm">
+          <label for="adminEmail">Admin ईमेल</label><input id="adminEmail" type="email" autocomplete="username" value="munishsaxena931998@gmail.com" required>
+          <label for="adminPassword">Admin पासवर्ड</label><input id="adminPassword" type="password" autocomplete="current-password" required>
+          <button class="button button-primary full" type="submit">Admin Login</button>
+          <button id="backToMember" class="text-button" type="button">Member Login पर वापस जाएँ</button>
+        </form><p id="adminMessage" class="message" role="status"></p>
+      </section>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="welcome">
+        <div><p class="eyebrow">PLAYER DASHBOARD</p><h1>नमस्ते, <span id="playerName">Player</span>!</h1><p class="muted">आपका गेम अकाउंट तैयार है।</p></div>
+        <div class="avatar">🚕</div>
+      </div>
+      <div class="stats">
+        <article class="panel stat"><span>गेम</span><strong>Indian RAW Auto Driver 3D</strong></article>
+        <article class="panel stat"><span>प्रोग्रेस</span><strong>शुरुआत</strong></article>
+        <article class="panel stat"><span>मिशन</span><strong>जल्द आ रहे हैं</strong></article>
+      </div>
+      <article class="panel story">
+        <p class="eyebrow">GAME STORY</p><h2>RAW एजेंट से ऑटो ड्राइवर तक</h2>
+        <p class="muted">एक काल्पनिक भारतीय शहर में अपनी कहानी शुरू करें। मिशन पूरे करें, यात्रियों की मदद करें और अपना ऑटो बिजनेस बनाएँ।</p>
+        <div class="city-tags"><span>गंगेश्वर</span><span>अंजयाबाद</span><span>ओपन सिटी</span></div>
+        <p class="tiny muted">यह अभी वेब ऐप का अकाउंट डैशबोर्ड है; 3D गेमप्ले अलग से जोड़ना होगा।</p>
+      </article>
+    </section>
+    <section id="adminDashboard" class="hidden">
+      <div class="welcome"><div><p class="eyebrow">PRIVATE ADMIN AREA</p><h1>Admin <span>Dashboard</span></h1><p class="muted">केवल अधिकृत admin role वाले अकाउंट को अनुमति मिलेगी।</p></div><div class="avatar">🛡️</div></div>
+      <article class="panel story"><h2>Admin Control Center</h2><p class="muted">यहाँ आगे member management, announcements और reports जोड़े जा सकते हैं।</p></article>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Indian RAW Auto Driver 3D · Original game concept</footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
